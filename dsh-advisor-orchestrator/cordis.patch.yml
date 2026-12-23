@@ -1,0 +1,19 @@
+# dsh-advisor-orchestrator profile patch layer.
+# 1) Only lift the subagent concurrency cap (default 8) to 10; depth, stop,
+#    budget and approval controls are untouched.
+# 2) Insert the host plugin row; its browser half is declared by package.json dsh.client.
+- id: subagent
+  name: "@deepseek-ai/dsh-subagent"
+  config:
+    maxActiveSubagents: 10
+
+- insert:
+    - id: dsh-advisor-orchestrator
+      name: dsh-advisor-orchestrator
+      inject: [webServer]
+      config:
+        maxActiveSubagents: 10
+        consultantModeDefault: true
+        mainEffortDefault: high
+        subEffortDefault: high
+        notebookAutoCheck: true

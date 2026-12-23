@@ -1,0 +1,53 @@
+{
+  "name": "local-notebook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "记事本", "en": "Notebook" },
+    "icon": "book",
+    "capabilities": ["canvas"],
+    "contributes": {
+      "chat.header.actions": [
+        {
+          "id": "notebook-open",
+          "label": { "zh": "记事本", "en": "Notebook" },
+          "icon": "book",
+          "effect": [{ "type": "open", "page": "canvas:notebook-pages" }],
+          "backends": ["dsh"]
+        }
+      ],
+      "panels": [
+        {
+          "id": "notebook",
+          "title": { "zh": "记事本", "en": "Notebook" },
+          "icon": "book",
+          "placement": ["chat.panel", "session.tab", "features"],
+          "presentation": "sheet"
+        }
+      ],
+      "canvases": [
+        {
+          "id": "notebook-pages",
+          "title": { "zh": "记事本翻页", "en": "Notebook pages" },
+          "icon": "book",
+          "root": "canvas",
+          "entry": "index.html",
+          "placement": ["chat.panel", "session.tab", "features"],
+          "presentation": "sheet",
+          "fallbackPanel": "notebook"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "dsh-advisor-orchestrator",
+  "version": "1.0.0",
+  "description": "顾问编排器 / 主脑模式（顾问思考模式）：主AI只读顾问 + 联网检索 + 子Agent编排管理，TASK_PLAN 任务拆解、异步后台派发、Agent Pool 持久复用、思考强度、授权门禁、静默记事本、翻页记事本，以及等价的 context-mode 本地 SQLite/FTS5 归档与按需回查。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "prompt.md"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "dsh": ">=0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "advisor",
+    "orchestrator",
+    "consultant",
+    "subagent",
+    "context-mode"
+  ],
+  "license": "MIT"
+}

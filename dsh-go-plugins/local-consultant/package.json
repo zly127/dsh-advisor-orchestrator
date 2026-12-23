@@ -1,0 +1,68 @@
+{
+  "name": "local-consultant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "顾问",
+      "en": "Consultant"
+    },
+    "icon": "robot",
+    "contributes": {
+      "chat.header.actions": [
+        {
+          "id": "consultant-open",
+          "label": {
+            "zh": "顾问",
+            "en": "Advisor"
+          },
+          "icon": "robot",
+          "panel": "consultant",
+          "backends": [
+            "dsh"
+          ]
+        }
+      ],
+      "panels": [
+        {
+          "id": "consultant",
+          "title": {
+            "zh": "顾问",
+            "en": "Consultant"
+          },
+          "icon": "robot",
+          "placement": [
+            "chat.panel",
+            "session.tab",
+            "features"
+          ],
+          "presentation": "sheet"
+        }
+      ],
+      "settings.items": [
+        {
+          "id": "consultant-settings",
+          "group": "ai",
+          "kind": "panel",
+          "label": {
+            "zh": "顾问面板",
+            "en": "Consultant"
+          },
+          "icon": "robot",
+          "panel": "consultant"
+        }
+      ]
+    }
+  }
+}
